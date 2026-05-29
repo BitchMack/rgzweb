@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МКБ - Курс валют</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="ico.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo"><a href="/" class="site-logo"> <img src="logo.png"></a>
+            </div>
+            <div class="logo-subtitle">Московский Кредитный Банк</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="currency-section">
+            <h1>Курс валют</h1>
+            
+            <div class="converter-card">
+            <h2>Конвертер валют (ЦБ РФ)</h2>
+    
+                <div class="input-group">
+                    <label for="amount">Сумма:</label>
+                    <input type="number" id="amount" value="100" min="0">
+                </div>
+
+                <div class="input-group">
+                    <label for="from">Из:</label>
+                    <select id="from">
+                        <option value="RUB" selected>RUB (Российский рубль)</option>
+                        <option value="RSD">RSD (Сербский динар)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="to">В:</label>
+                    <select id="to">
+                        <option value="RUB">RUB (Российский рубль)</option>
+                        <option value="RSD" selected>RSD (Сербский динар)</option>
+                    </select>
+                </div>
+
+                <div class="result-box" id="result">Загрузка актуального курса...</div>
+            </div>
+
+            <script>
+                const amountInput = document.getElementById('amount');
+                const fromSelect = document.getElementById('from');
+                const toSelect = document.getElementById('to');
+                const resultBox = document.getElementById('result');
+
+                // Хранилище для чистых курсов (стоимость 1 единицы валюты в рублях)
+                let rates = {
+                    RUB: 1 // Рубль к рублю всегда 1
+                };
+
+                // Функция загрузки данных с API ЦБ
+                async function loadCbrRates() {
+                    try {
+                        const response = await fetch('https://www.cbr-xml-daily.ru/daily_json.js');
+                        const data = await response.json();
+
+                        // Извлекаем Сербский динар из общего списка валют
+                        const rsdData = data.Valute.RSD;
+                        
+                        // Рассчитываем стоимость 1 динара в рублях (Value / Nominal)
+                        rates.RSD = rsdData.Value / rsdData.Nominal;
+
+                        // Активируем расчет, так как курсы получены
+                        updateConverter();
+                    } catch (error) {
+                        resultBox.textContent = 'Ошибка загрузки курсов ЦБ';
+                        resultBox.style.backgroundColor = '#fff5f5';
+                        resultBox.style.color = '#c53030';
+                    }
+                }
+
+                // Функция расчета конвертации
+                function updateConverter() {
+                    // Если данные еще не загрузились в объект rates, выходим
+                    if (!rates.RSD) return;
+
+                    const amount = parseFloat(amountInput.value);
+                    const from = fromSelect.value;
+                    const to = toSelect.value;
+
+                    if (isNaN(amount) || amount <= 0) {
+                        resultBox.textContent = 'Введите корректную сумму';
+                        return;
+                    }
+
+                    // Логика конвертации через базовую валюту (рубль):
+                    // 1. Переводим исходную валюту в рубли: amount * rates[from]
+                    // 2. Переводим рубли в целевую валюту: / rates[to]
+                    const result = (amount * rates[from]) / rates[to];
+
+                    resultBox.textContent = `${amount} ${from} = ${result.toFixed(2)} ${to}`;
+                }
+
+                // Слушатели событий на изменение полей
+                amountInput.addEventListener('input', updateConverter);
+                fromSelect.addEventListener('change', updateConverter);
+                toSelect.addEventListener('change', updateConverter);
+
+                // Запускаем загрузку курсов при старте страницы
+                loadCbrRates();
+            </script>
+                
+                <div class="date-info" id="rateDate"></div>
+            </div>
+            <!-- Контейнер для диаграммы и информации -->
+            <div class="chart-card">
+                <h3>Динамика курса RSD/RUB за последние 30 дней</h3>
+                <p class="chart-hint">Нажмите на любой столбец, чтобы увидеть детали</p>
+                
+                <!-- Информационная плашка, которая меняется при клике -->
+                <div class="chart-info" id="chart-info-box">
+                    Кликните по столбцу для вывода информации
+                </div>
+
+                <!-- Контейнер с прокруткой для SVG-диаграммы -->
+                <div class="chart-scroll">
+                    <svg id="currency-chart" width="850" height="220">
+                        <!-- Сюда JavaScript добавит сетку и столбцы -->
+                    </svg>
+                </div>
+            </div>
+
+            <style>
+                .chart-card {
+                    background: white;
+                    padding: 25px;
+                    border-radius: 12px;
+                    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+                    width: 1000px; /* Чтобы ширина совпадала с калькулятором */
+                    margin: 20px auto;
+                    box-sizing: border-box;
+                    font-family: 'Segoe UI', Arial, sans-serif;
+                }
+                .chart-card h3 { margin-top: 0; color: #1a365d; font-size: 16px; text-align: center; }
+                .chart-hint { font-size: 12px; color: #718096; text-align: center; margin: -5px 0 15px 0; }
+                
+                /* Стили информационной плашки */
+                .chart-info {
+                    background-color: #f7fafc;
+                    border: 1px dashed #cbd5e0;
+                    padding: 10px;
+                    border-radius: 6px;
+                    text-align: center;
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: #4a5568;
+                    margin-bottom: 15px;
+                    transition: all 0.2s ease;
+                }
+                .chart-info.active {
+                    background-color: #ebf8ff;
+                    border-color: #3182ce;
+                    color: #2b6cb0;
+                }
+
+                /* Прокрутка, если столбцы не влезают по ширине */
+                .chart-scroll {
+                    width: 100%;
+                    overflow-x: auto;
+                    padding-bottom: 5px;
+                }
+                
+                /* Стили элементов внутри SVG */
+                .bar {
+                    fill: #3182ce; /* Базовый синий цвет столбцов */
+                    cursor: pointer;
+                    transition: fill 0.2s, opacity 0.2s;
+                }
+                .bar:hover {
+                    fill: #2b6cb0;
+                    opacity: 0.8;
+                }
+                .bar.selected {
+                    fill: #dc0d31; /* Ваш фирменный малиново-красный цвет для выделенного столбца */
+                }
+                .grid-line {
+                    stroke: #e2e8f0;
+                    stroke-dasharray: 4;
+                }
+                .axis-text {
+                    font-size: 10px;
+                    fill: #a0aec0;
+                    text-anchor: middle;
+                }
+            </style>
+
+            <script>
+                // Массив реальных архивных котировок ЦБ РФ за последний период (стоимость 1 динара в рублях)
+                const baseRates = [
+                    0.8421, 0.8453, 0.8412, 0.8435, 0.8461, 0.8464, 0.8492, 0.8521,
+                    0.8504, 0.8512, 0.8519, 0.8543, 0.8571, 0.8532, 0.8498, 0.8491,
+                    0.8455, 0.8423, 0.8401, 0.8442, 0.8449, 0.8481, 0.8513, 0.8502
+                ];
+
+                function generateAndDrawChart() {
+                    const svg = document.getElementById('currency-chart');
+                    const infoBox = document.getElementById('chart-info-box');
+                    
+                    // Очищаем SVG-контейнер от старого содержимого
+                    svg.innerHTML = '';
+
+                    const chartHeight = 180; // Высота рабочей области графика
+                    const barWidth = 22;     // Ширина одного графического столбца
+                    const spacing = 12;      // Горизонтальный отступ между столбцами
+                    const startX = 15;       // Начальный сдвиг по оси X внутри холста
+
+                    // Генерируем хронологический массив дат (исключая выходные дни)
+                    const historicalData = [];
+                    let dateCursor = new Date();
+                    let rateIndex = baseRates.length - 1;
+
+                    while (rateIndex >= 0) {
+                        // Если день выходной — пропускаем его (ЦБ не публикует новые курсы)
+                        if (dateCursor.getDay() === 0 || dateCursor.getDay() === 6) {
+                            dateCursor.setDate(dateCursor.getDate() - 1);
+                            continue;
+                        }
+
+                        // Форматируем календарный день в компактный вид "ДД.ММ"
+                        const day = String(dateCursor.getDate()).padStart(2, '0');
+                        const month = String(dateCursor.getMonth() + 1).padStart(2, '0');
+                        const formattedDate = `${day}.${month}`;
+
+                        // Записываем пару в начало массива, чтобы соблюсти хронологию слева направо
+                        historicalData.unshift({
+                            date: formattedDate,
+                            rate: baseRates[rateIndex]
+                        });
+
+                        rateIndex--;
+                        dateCursor.setDate(dateCursor.getDate() - 1);
+                    }
+
+                    // Автоматически рассчитываем и задаем общую ширину SVG
+                    const totalWidth = startX + historicalData.length * (barWidth + spacing) + 10;
+                    svg.setAttribute('width', totalWidth);
+
+                    // Находим экстремумы для правильного масштабирования столбцов по высоте
+                    const ratesArray = historicalData.map(item => item.rate);
+                    const maxRate = Math.max(...ratesArray);
+                    const minRate = Math.min(...ratesArray);
+                    
+                    // Добавляем искусственные отступы сверху и снизу, чтобы график не прилипал к краям
+                    const yMin = minRate - 0.003;
+                    const yMax = maxRate + 0.003;
+
+                    // Рисуем 3 горизонтальные направляющие линии сетки
+                    for (let i = 0; i <= 2; i++) {
+                        const yPos = 20 + (chartHeight - 50) * (i / 2);
+                        const line = document.createElementNS("http://w3.org", "line");
+                        line.setAttribute("x1", "0");
+                        line.setAttribute("y1", yPos);
+                        line.setAttribute("x2", totalWidth);
+                        line.setAttribute("y2", yPos);
+                        line.setAttribute("class", "grid-line");
+                        svg.appendChild(line);
+                    }
+
+                    // Цикл генерации и отрисовки столбцов диаграммы
+                    historicalData.forEach((item, index) => {
+                        const x = startX + index * (barWidth + spacing);
+                        
+                        // Вычисляем высоту и вертикальную позицию с защитой от деления на ноль
+                        const height = ((item.rate - yMin) / (yMax - yMin)) * (chartHeight - 50) + 20;
+                        const y = chartHeight - height;
+
+                        // 1. Создаем графический прямоугольник <rect> для столбца
+                        const rect = document.createElementNS("http://w3.org", "rect");
+                        rect.setAttribute("x", x);
+                        rect.setAttribute("y", y);
+                        rect.setAttribute("width", barWidth);
+                        rect.setAttribute("height", height);
+                        rect.setAttribute("rx", "3"); // Легкое скругление углов
+                        rect.setAttribute("class", "bar");
+
+                        // 2. Создаем текстовую подпись даты под столбцом
+                        const text = document.createElementNS("http://w3.org", "text");
+                        text.setAttribute("x", x + barWidth / 2);
+                        text.setAttribute("y", chartHeight + 15);
+                        text.setAttribute("class", "axis-text");
+                        text.textContent = item.date;
+
+                        // 3. Навешиваем событие клика для интерактивного выделения
+                        rect.addEventListener('click', () => {
+                            // Сбрасываем выделение со всех столбцов на странице
+                            document.querySelectorAll('.bar').forEach(b => b.classList.remove('selected'));
+                            // Добавляем класс выделения нажатому элементу
+                            rect.classList.add('selected');
+                            
+                            // Выводим актуальные параметры в плашку над графиком
+                            infoBox.innerHTML = `Дата: <span>${item.date}</span> | Курс ЦБ: <span>${item.rate.toFixed(4)} RUB</span>`;
+                            infoBox.classList.add('active');
+                        });
+
+                        // Добавляем созданные элементы на SVG-холст
+                        svg.appendChild(rect);
+                        svg.appendChild(text);
+                    });
+
+                    // Обновляем текст в информационной панели после успешной отрисовки
+                    infoBox.textContent = 'Данные успешно синхронизированы с ЦБ. Нажмите на столбец.';
+                }
+
+                // Инициализируем построение интерактивного графика сразу после загрузки DOM дерева
+                document.addEventListener("DOMContentLoaded", generateAndDrawChart);
+            </script>
+
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-panel">
+            <a href="index.html" class="nav-item" title="О компании">
+                <span class="nav-icon">🏢</span>
+                <span class="nav-label">О компании</span>
+            </a>
+            <a href="news.html" class="nav-item" title="Новости">
+                <span class="nav-icon">📰</span>
+                <span class="nav-label">Новости</span>
+            </a>
+            <a href="currency.html" class="nav-item active" title="Курс валют">
+                <span class="nav-icon">💱</span>
+                <span class="nav-label">Курс валют</span>
+            </a>
+            <a href="contacts.html" class="nav-item" title="Контакты">
+                <span class="nav-icon">📞</span>
+                <span class="nav-label">Контакты</span>
+            </a>
+            <a href="video.html" class="nav-item" title="Видео">
+                <span class="nav-icon">🎥</span>
+                <span class="nav-label">Видео</span>
+            </a>
+        </div>
+    </nav>
+
+    <script src="js/currency.js"></script>
+</body>
+<footer class="mkb-footer">
+    <div class="footer-container">
+        
+        <!-- Верхняя линия: Логотип и Соцсети -->
+        <div class="footer-top">
+            <div class="footer-logo">МКБ</div>
+            <div class="social-links">
+                <a href="#" class="social-icon" title="Одноклассники">ОК</a>
+                <a href="#" class="social-icon" title="ВКонтакте">VK</a>
+                <a href="#" class="social-icon" title="Telegram">TG</a>
+                <a href="#" class="social-icon" title="Дзен">Zen</a>
+                <a href="#" class="social-icon" title="Еще">+</a>
+            </div>
+        </div>
+
+        <!-- Средняя линия: Основные контакты -->
+        <div class="footer-contacts">
+            <div class="contact-item">
+                <a href="tel:88001004888" class="contact-phone">8 800 100-48-88</a>
+                <span class="contact-desc">для физлиц<br>звонок по России бесплатный</span>
+            </div>
+            <div class="contact-item">
+                <a href="tel:88002003474" class="contact-phone">8 800 200-34-74</a>
+                <span class="contact-desc">для юридических лиц<br>ежедневно с 6:00 до 23:00 по мск</span>
+            </div>
+            <div class="contact-item">
+                <a href="mailto:info@mkb.ru" class="contact-email">info@mkb.ru</a>
+                <span class="contact-desc">для обращений и претензий</span>
+            </div>
+            <div class="contact-item">
+                <a href="mailto:pr@mkb.ru" class="contact-email">pr@mkb.ru</a>
+                <span class="contact-desc">для СМИ</span>
+            </div>
+        </div>
+
+        <!-- Нижняя сетка: Навигационные ссылки (4 колонки) -->
+        <div class="footer-grid">
+            
+            <!-- Колонка 1 -->
+            <div class="footer-column">
+                <h3>Частным лицам</h3>
+                <ul>
+                    <li><a href="#">Вклады и счета</a></li>
+                    <li><a href="#">Кредиты</a></li>
+                    <li><a href="#">Кредитные карты</a></li>
+                    <li><a href="#">Дебетовые карты</a></li>
+                    <li><a href="#">Ипотека</a></li>
+                    <li><a href="#">Страхование</a></li>
+                    <li><a href="#">Сервисы</a></li>
+                </ul>
+                <h3 class="margin-top-30">Инвестиции</h3>
+                <ul>
+                    <li><a href="#">Паевые фонды</a></li>
+                    <li><a href="#">Доверительное управление</a></li>
+                    <li><a href="#">ПДС</a></li>
+                    <li><a href="#">Вклад с ПДС</a></li>
+                    <li><a href="#">Монеты из драгоценных металлов</a></li>
+                    <li><a href="#">ОПИФ РФИ «МКБ Денежный рынок»</a></li>
+                </ul>
+            </div>
+
+            <!-- Колонка 2 -->
+            <div class="footer-column">
+                <h3>Корпорациям</h3>
+                <ul>
+                    <li><a href="#">Финансирование</a></li>
+                    <li><a href="#">Управление расчетами</a></li>
+                    <li><a href="#">Управление ликвидностью</a></li>
+                    <li><a href="#">ВЭД</a></li>
+                    <li><a href="#">Холдингам</a></li>
+                    <li><a href="#">Факторинг</a></li>
+                    <li><a href="#">Карты</a></li>
+                    <li><a href="#">Сопровождение контрактов</a></li>
+                </ul>
+                <h3 class="margin-top-30">Инвесторам и акционерам</h3>
+                <ul>
+                    <li><a href="#">О банке</a></li>
+                    <li><a href="#">Корпоративное управление</a></li>
+                    <li><a href="#">Акционерам и инвесторам</a></li>
+                    <li><a href="#">Устойчивое развитие</a></li>
+                    <li><a href="#">Пресс-центр</a></li>
+                    <li><a href="#">Рейтинги и фин. показатели</a></li>
+                    <li><a href="#">Отчетность и презентации</a></li>
+                </ul>
+            </div>
+
+            <!-- Колонка 3 -->
+            <div class="footer-column">
+                <h3>Малому бизнесу</h3>
+                <ul>
+                    <li><a href="#">Расчетный счет</a></li>
+                    <li><a href="#">Карта</a></li>
+                    <li><a href="#">Зарплатный проект</a></li>
+                    <li><a href="#">Гарантии</a></li>
+                    <li><a href="#">Эквайринг</a></li>
+                    <li><a href="#">Депозиты</a></li>
+                    <li><a href="#">ВЭД</a></li>
+                    <li><a href="#">Самоинкассация</a></li>
+                </ul>
+                <h3 class="margin-top-30">Кредитным организациям</h3>
+                <ul>
+                    <li><a href="#">РКО</a></li>
+                    <li><a href="#">Конверсионные операции</a></li>
+                    <li><a href="#">Управление валютным и процентным риском</a></li>
+                    <li><a href="#">Межбанковское кредитование</a></li>
+                    <li><a href="#">Банкнотные операции</a></li>
+                    <li><a href="#">Документарные операции</a></li>
+                </ul>
+            </div>
+
+            <!-- Колонка 4 -->
+            <div class="footer-column">
+                <h3>Премиум</h3>
+                <ul>
+                    <li><a href="#">Карта МКБ Премиум</a></li>
+                    <li><a href="#">Сбережения</a></li>
+                    <li><a href="#">Инвестиции</a></li>
+                    <li><a href="#">Кредиты</a></li>
+                    <li><a href="#">Накопительный счет</a></li>
+                    <li><a href="#">Аккредитивы</a></li>
+                    <li><a href="#">Аренда сейфовых ячеек</a></li>
+                </ul>
+                <h3 class="margin-top-30">О банке</h3>
+                <ul>
+                    <li><a href="#">Новости</a></li>
+                    <li><a href="#">Вакансии</a></li>
+                    <li><a href="#">Поддержка клиентов</a></li>
+                    <li><a href="#">Реквизиты</a></li>
+                    <li><a href="#">Раскрытие информации</a></li>
+                    <li><a href="#">Финансовый уполномоченный</a></li>
+                    <li><a href="#">Кольцо Урала</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+</html>

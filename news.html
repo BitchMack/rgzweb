@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МКБ - Новости</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="ico.png">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo"><a href="/" class="site-logo"> <img src="logo.png"></a>
+            </div>
+            <div class="logo-subtitle">Московский Кредитный Банк</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="news-section">
+            <h1>Новости компании</h1>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-date">25 мая 2026</div>
+                    <h3>МКБ запускает новый сервис для малого бизнеса</h3>
+                    <p class="news-preview">Московский Кредитный Банк объявил о запуске инновационной платформы для предпринимателей, которая позволит открыть счет онлайн за 15 минут...</p>
+                    <div class="news-full" style="display: none;">
+                        <p>Московский Кредитный Банк объявил о запуске инновационной платформы для предпринимателей, которая позволит открыть счет онлайн за 15 минут без посещения отделения. Новый сервис интегрирован с системами налоговой службы и позволяет автоматически формировать всю необходимую отчетность.</p>
+                    </div>
+                    <button class="show-more-btn" onclick="toggleNews(this)">Показать полностью</button>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">20 мая 2026</div>
+                    <h3>МКБ улучшил условия по ипотечным кредитам</h3>
+                    <p class="news-preview">Банк снизил процентные ставки по основным ипотечным программам на 0,5 процентных пункта. Новые условия доступны как для первичного, так и для вторичного рынка...</p>
+                    <div class="news-full" style="display: none;">
+                        <p>Банк снизил процентные ставки по основным ипотечным программам на 0,5 процентных пункта. Новые условия доступны как для первичного, так и для вторичного рынка жилья. Минимальная ставка теперь составляет 10,5% годовых. Также увеличен максимальный срок кредитования до 30 лет.</p>
+                    </div>
+                    <button class="show-more-btn" onclick="toggleNews(this)">Показать полностью</button>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">15 мая 2026</div>
+                    <h3>Финансовые результаты МКБ за I квартал 2026 года</h3>
+                    <p class="news-preview">МКБ опубликовал отчетность по МСФО за первые три месяца 2026 года. Чистая прибыль банка выросла на 25% по сравнению с аналогичным периодом прошлого года...</p>
+                    <div class="news-full" style="display: none;">
+                        <p>МКБ опубликовал отчетность по МСФО за первые три месяца 2026 года. Чистая прибыль банка выросла на 25% по сравнению с аналогичным периодом прошлого года и составила 15,2 млрд рублей. Активы банка увеличились на 12% до 3,8 трлн рублей.</p>
+                    </div>
+                    <button class="show-more-btn" onclick="toggleNews(this)">Показать полностью</button>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">10 мая 2026</div>
+                    <h3>МКБ расширяет сеть банкоматов в Московском регионе</h3>
+                    <p class="news-preview">В рамках программы развития инфраструктуры банк установил 200 новых банкоматов в Москве и области. Все устройства поддерживают функцию снятия наличных по QR-коду...</p>
+                    <div class="news-full" style="display: none;">
+                        <p>В рамках программы развития инфраструктуры банк установил 200 новых банкоматов в Москве и области. Все устройства поддерживают функцию снятия наличных по QR-коду без использования пластиковой карты. До конца года планируется установить еще 300 устройств.</p>
+                    </div>
+                    <button class="show-more-btn" onclick="toggleNews(this)">Показать полностью</button>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">5 мая 2026</div>
+                    <h3>Запуск образовательной платформы МКБ.Академия</h3>
+                    <p class="news-preview">Банк представил бесплатную образовательную платформу по финансовой грамотности для всех желающих. Курсы охватывают темы инвестиций, сбережений и управления бюджетом...</p>
+                    <div class="news-full" style="display: none;">
+                        <p>Банк представил бесплатную образовательную платформу по финансовой грамотности для всех желающих. Курсы охватывают темы инвестиций, сбережений и управления личным бюджетом. Обучение доступно в формате видеоуроков и интерактивных заданий.</p>
+                    </div>
+                    <button class="show-more-btn" onclick="toggleNews(this)">Показать полностью</button>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">1 мая 2026</div>
+                    <h3>МКБ вошел в топ-5 рейтинга цифровизации банков</h3>
+                    <p class="news-preview">По результатам независимого исследования, МКБ занял 4 место среди российских банков по уровню развития цифровых сервисов и инновационных технологий...</p>
+                    <div class="news-full" style="display: none;">
+                        <p>По результатам независимого исследования, МКБ занял 4 место среди российских банков по уровню развития цифровых сервисов и инновационных технологий. Эксперты высоко оценили мобильное приложение банка и систему дистанционного обслуживания.</p>
+                    </div>
+                    <button class="show-more-btn" onclick="toggleNews(this)">Показать полностью</button>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">25 апреля 2026</div>
+                    <h3>Партнерство с крупным маркетплейсом</h3>
+                    <p class="news-preview">МКБ заключил стратегическое партнерство с одним из крупнейших российских маркетплейсов. Клиенты банка получат эксклюзивные условия кредитования покупок...</p>
+                    <div class="news-full" style="display: none;">
+                        <p>МКБ заключил стратегическое партнерство с одним из крупнейших российских маркетплейсов. Клиенты банка получат эксклюзивные условия кредитования покупок на платформе, включая беспроцентную рассрочку до 12 месяцев.</p>
+                    </div>
+                    <button class="show-more-btn" onclick="toggleNews(this)">Показать полностью</button>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">20 апреля 2026</div>
+                    <h3>Обновление мобильного приложения МКБ Онлайн</h3>
+                    <p class="news-preview">Вышло крупное обновление приложения с новым дизайном и расширенной функциональностью. Добавлены сервисы оплаты по QR-коду и управления подписками...</p>
+                    <div class="news-full" style="display: none;">
+                        <p>Вышло крупное обновление приложения с новым дизайном и расширенной функциональностью. Добавлены сервисы оплаты по QR-коду, управления подписками и персональные финансовые рекомендации на основе искусственного интеллекта.</p>
+                    </div>
+                    <button class="show-more-btn" onclick="toggleNews(this)">Показать полностью</button>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">15 апреля 2026</div>
+                    <h3>МКБ поддержит экологические проекты</h3>
+                    <p class="news-preview">Банк объявил о запуске программы "Зеленый МКБ" с общим бюджетом 5 млрд рублей для финансирования экологических инициатив и проектов устойчивого развития...</p>
+                    <div class="news-full" style="display: none;">
+                        <p>Банк объявил о запуске программы "Зеленый МКБ" с общим бюджетом 5 млрд рублей для финансирования экологических инициатив и проектов устойчивого развития. Приоритетными направлениями станут возобновляемая энергетика и энергоэффективные технологии.</p>
+                    </div>
+                    <button class="show-more-btn" onclick="toggleNews(this)">Показать полностью</button>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">10 апреля 2026</div>
+                    <h3>Новая программа лояльности для держателей карт</h3>
+                    <p class="news-preview">МКБ презентовал обновленную программу лояльности с кешбэком до 30% в выбранных категориях. Участники программы также получают доступ к специальным предложениям партнеров...</p>
+                    <div class="news-full" style="display: none;">
+                        <p>МКБ презентовал обновленную программу лояльности с кешбэком до 30% в выбранных категориях. Участники программы также получают доступ к специальным предложениям партнеров, включая скидки на авиабилеты, отели и рестораны.</p>
+                    </div>
+                    <button class="show-more-btn" onclick="toggleNews(this)">Показать полностью</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-panel">
+            <a href="index.html" class="nav-item" title="О компании">
+                <span class="nav-icon">🏢</span>
+                <span class="nav-label">О компании</span>
+            </a>
+            <a href="news.html" class="nav-item active" title="Новости">
+                <span class="nav-icon">📰</span>
+                <span class="nav-label">Новости</span>
+            </a>
+            <a href="currency.html" class="nav-item" title="Курс валют">
+                <span class="nav-icon">💱</span>
+                <span class="nav-label">Курс валют</span>
+            </a>
+            <a href="contacts.html" class="nav-item" title="Контакты">
+                <span class="nav-icon">📞</span>
+                <span class="nav-label">Контакты</span>
+            </a>
+            <a href="video.html" class="nav-item" title="Видео">
+                <span class="nav-icon">🎥</span>
+                <span class="nav-label">Видео</span>
+            </a>
+        </div>
+    </nav>
+
+    <script src="js/main.js"></script>
+</body>
+<footer class="mkb-footer">
+    <div class="footer-container">
+        
+        <!-- Верхняя линия: Логотип и Соцсети -->
+        <div class="footer-top">
+            <div class="footer-logo">МКБ</div>
+            <div class="social-links">
+                <a href="#" class="social-icon" title="Одноклассники">ОК</a>
+                <a href="#" class="social-icon" title="ВКонтакте">VK</a>
+                <a href="#" class="social-icon" title="Telegram">TG</a>
+                <a href="#" class="social-icon" title="Дзен">Zen</a>
+                <a href="#" class="social-icon" title="Еще">+</a>
+            </div>
+        </div>
+
+        <!-- Средняя линия: Основные контакты -->
+        <div class="footer-contacts">
+            <div class="contact-item">
+                <a href="tel:88001004888" class="contact-phone">8 800 100-48-88</a>
+                <span class="contact-desc">для физлиц<br>звонок по России бесплатный</span>
+            </div>
+            <div class="contact-item">
+                <a href="tel:88002003474" class="contact-phone">8 800 200-34-74</a>
+                <span class="contact-desc">для юридических лиц<br>ежедневно с 6:00 до 23:00 по мск</span>
+            </div>
+            <div class="contact-item">
+                <a href="mailto:info@mkb.ru" class="contact-email">info@mkb.ru</a>
+                <span class="contact-desc">для обращений и претензий</span>
+            </div>
+            <div class="contact-item">
+                <a href="mailto:pr@mkb.ru" class="contact-email">pr@mkb.ru</a>
+                <span class="contact-desc">для СМИ</span>
+            </div>
+        </div>
+
+        <!-- Нижняя сетка: Навигационные ссылки (4 колонки) -->
+        <div class="footer-grid">
+            
+            <!-- Колонка 1 -->
+            <div class="footer-column">
+                <h3>Частным лицам</h3>
+                <ul>
+                    <li><a href="#">Вклады и счета</a></li>
+                    <li><a href="#">Кредиты</a></li>
+                    <li><a href="#">Кредитные карты</a></li>
+                    <li><a href="#">Дебетовые карты</a></li>
+                    <li><a href="#">Ипотека</a></li>
+                    <li><a href="#">Страхование</a></li>
+                    <li><a href="#">Сервисы</a></li>
+                </ul>
+                <h3 class="margin-top-30">Инвестиции</h3>
+                <ul>
+                    <li><a href="#">Паевые фонды</a></li>
+                    <li><a href="#">Доверительное управление</a></li>
+                    <li><a href="#">ПДС</a></li>
+                    <li><a href="#">Вклад с ПДС</a></li>
+                    <li><a href="#">Монеты из драгоценных металлов</a></li>
+                    <li><a href="#">ОПИФ РФИ «МКБ Денежный рынок»</a></li>
+                </ul>
+            </div>
+
+            <!-- Колонка 2 -->
+            <div class="footer-column">
+                <h3>Корпорациям</h3>
+                <ul>
+                    <li><a href="#">Финансирование</a></li>
+                    <li><a href="#">Управление расчетами</a></li>
+                    <li><a href="#">Управление ликвидностью</a></li>
+                    <li><a href="#">ВЭД</a></li>
+                    <li><a href="#">Холдингам</a></li>
+                    <li><a href="#">Факторинг</a></li>
+                    <li><a href="#">Карты</a></li>
+                    <li><a href="#">Сопровождение контрактов</a></li>
+                </ul>
+                <h3 class="margin-top-30">Инвесторам и акционерам</h3>
+                <ul>
+                    <li><a href="#">О банке</a></li>
+                    <li><a href="#">Корпоративное управление</a></li>
+                    <li><a href="#">Акционерам и инвесторам</a></li>
+                    <li><a href="#">Устойчивое развитие</a></li>
+                    <li><a href="#">Пресс-центр</a></li>
+                    <li><a href="#">Рейтинги и фин. показатели</a></li>
+                    <li><a href="#">Отчетность и презентации</a></li>
+                </ul>
+            </div>
+
+            <!-- Колонка 3 -->
+            <div class="footer-column">
+                <h3>Малому бизнесу</h3>
+                <ul>
+                    <li><a href="#">Расчетный счет</a></li>
+                    <li><a href="#">Карта</a></li>
+                    <li><a href="#">Зарплатный проект</a></li>
+                    <li><a href="#">Гарантии</a></li>
+                    <li><a href="#">Эквайринг</a></li>
+                    <li><a href="#">Депозиты</a></li>
+                    <li><a href="#">ВЭД</a></li>
+                    <li><a href="#">Самоинкассация</a></li>
+                </ul>
+                <h3 class="margin-top-30">Кредитным организациям</h3>
+                <ul>
+                    <li><a href="#">РКО</a></li>
+                    <li><a href="#">Конверсионные операции</a></li>
+                    <li><a href="#">Управление валютным и процентным риском</a></li>
+                    <li><a href="#">Межбанковское кредитование</a></li>
+                    <li><a href="#">Банкнотные операции</a></li>
+                    <li><a href="#">Документарные операции</a></li>
+                </ul>
+            </div>
+
+            <!-- Колонка 4 -->
+            <div class="footer-column">
+                <h3>Премиум</h3>
+                <ul>
+                    <li><a href="#">Карта МКБ Премиум</a></li>
+                    <li><a href="#">Сбережения</a></li>
+                    <li><a href="#">Инвестиции</a></li>
+                    <li><a href="#">Кредиты</a></li>
+                    <li><a href="#">Накопительный счет</a></li>
+                    <li><a href="#">Аккредитивы</a></li>
+                    <li><a href="#">Аренда сейфовых ячеек</a></li>
+                </ul>
+                <h3 class="margin-top-30">О банке</h3>
+                <ul>
+                    <li><a href="#">Новости</a></li>
+                    <li><a href="#">Вакансии</a></li>
+                    <li><a href="#">Поддержка клиентов</a></li>
+                    <li><a href="#">Реквизиты</a></li>
+                    <li><a href="#">Раскрытие информации</a></li>
+                    <li><a href="#">Финансовый уполномоченный</a></li>
+                    <li><a href="#">Кольцо Урала</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+</html>
